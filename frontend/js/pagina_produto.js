@@ -151,7 +151,13 @@ function criarCard(produto) {
     ? criarControleCarrinho(produto)
     : document.createElement("div");
 
-  card.append(nome, descricao, preco, status, controle);
+  const linkDetalhes = document.createElement("a");
+  linkDetalhes.className = "link-detalhes";
+  linkDetalhes.textContent = "Ver detalhes";
+  linkDetalhes.setAttribute("aria-label", `Ver detalhes de ${produto.nome}`);
+  linkDetalhes.href = `detalhes_produto.html?id=${encodeURIComponent(produto.id_produto)}`;
+
+  card.append(nome, descricao, preco, status, controle, linkDetalhes);
 
   return card;
 }
@@ -189,7 +195,7 @@ function filtrarProdutos() {
 async function carregarProdutos() {
   try {
     const resposta = await fetch("http://localhost:3000/produtos", {
-      cache: "no-store"
+    cache: "no-store"
     });
 
     if (!resposta.ok) {
