@@ -270,3 +270,15 @@ nav ul {
   align-items: center;
   justify-content: center;
 }
+
+/* Acesso aos detalhes de cada produto. */
+.link-detalhes {
+  display: inline-block;
+  margin-top: 12px;
+  color: #163c75;
+  font-weight: bold;
+}
+.link-detalhes:focus-visible {
+  outline: 2px solid #163c75;
+  outline-offset: 4px;
+}

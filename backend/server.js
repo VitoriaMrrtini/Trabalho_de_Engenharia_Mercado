@@ -10,6 +10,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Serve o catálogo e os detalhes na mesma origem da API.
+app.use("/frontend", express.static(path.join(__dirname, "../frontend")));
+app.get("/produtos/:id", require("./produtos-detalhes")(pool));
+
 // Middleware para autenticar o cliente
 // function autenticarCliente(req, res, next) {
 //   const authorization = req.headers.authorization;
