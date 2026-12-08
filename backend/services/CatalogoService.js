@@ -35,35 +35,27 @@ class CatalogoService {
 
     const [linhas] = await this.pool.execute(
       `
-        SELECT
-          p.ID_produto AS id_produto,
-          p.nome,
-          p.descricao,
-          p.preco,
-          p.estoque,
+      SELECT
+        p.ID_produto AS id_produto,
+        p.nome,
+        p.preco,
+        p.estoque,
+        p.especificacao AS especificacao,
 
-          DATE_FORMAT(
-            p.data_validade,
-            '%Y-%m-%d'
-          ) AS data_validade,
+        DATE_FORMAT(
+          p.data_validade,
+          '%Y-%m-%d'
+        ) AS data_validade,
 
-          c.nome AS categoria,
-          e.ID_especificacao AS id_especificacao,
-          e.caracteristica,
-          e.valor
+        c.nome AS categoria
 
-        FROM PRODUTO p
+      FROM PRODUTO p
 
-        LEFT JOIN CATEGORIA_PRODUTO c
-          ON c.ID_categoria = p.ID_categoria
+      LEFT JOIN CATEGORIA_PRODUTO c
+        ON c.ID_categoria = p.ID_categoria
 
-        LEFT JOIN PRODUTO_ESPECIFICACAO e
-          ON e.ID_produto = p.ID_produto
-
-        WHERE p.ID_produto = ?
-
-        ORDER BY e.ID_especificacao
-      `,
+      WHERE p.ID_produto = ?
+    `,
       [Number(idTexto)]
     );
 
