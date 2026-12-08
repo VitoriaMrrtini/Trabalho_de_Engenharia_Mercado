@@ -63,9 +63,9 @@ function obterTokenJWT() {
           if (obj && typeof obj.token === 'string' && obj.token.split('.').length === 3) {
             return obj.token.trim();
           }
-        } catch (_) {}
+        } catch (_) { }
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   return null;
@@ -113,7 +113,7 @@ function obterClienteAutenticado() {
       if (usuario.nome) {
         nome = usuario.nome;
       }
-    } catch (_) {}
+    } catch (_) { }
   }
 
   if (!id) return null;
@@ -174,7 +174,7 @@ function atualizarArraysParaEnvio() {
 function salvarCarrinhoLocal() {
   try {
     localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
-  } catch (_) {}
+  } catch (_) { }
   atualizarArraysParaEnvio();
   renderizarLista();
 }
@@ -344,10 +344,10 @@ btnConfirmar.addEventListener('click', async () => {
       return;
     }
 
-   carrinho = [];
+    carrinho = [];
     try {
       localStorage.removeItem(CHAVE_CARRINHO);
-    } catch (_) {}
+    } catch (_) { }
     idsProdutos = [];
     quantidades = [];
 
@@ -364,19 +364,27 @@ btnConfirmar.addEventListener('click', async () => {
     btnConfirmar.textContent = 'Confirmar';
   }
 });
-
 async function carregarListaSalvaDoBanco() {
   const cliente = obterClienteAutenticado();
-  if (!cliente) {
+
+  if (!cliente || !cliente.token || !cliente.id) {
     listaSalvaBanco = [];
     return;
   }
 
   try {
-    const res = await fetch(`${API_URL}/api/lista-produto/${cliente.id}`);
+    const res = await fetch(`${API_URL}/api/lista-produto/${cliente.id}`, {
+      headers: {
+        Authorization: `Bearer ${cliente.token}`
+      }
+    });
+
     if (res.ok) {
       listaSalvaBanco = await res.json();
+    } else {
+      console.error("Erro ao carregar lista:", res.status);
     }
+
   } catch (err) {
     console.error('Erro ao verificar lista salva no banco:', err);
   }
