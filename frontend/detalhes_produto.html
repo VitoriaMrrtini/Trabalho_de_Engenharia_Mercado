@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Mercado Lobato</title>
+    <link rel="stylesheet" href="./css/pagina_inicial.css" />
+    <link rel="stylesheet" href="./css/detalhes_produto.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="header-inner-content">
+          <h1 class="logo">
+               <img src="img/Logo Supermercado Lobato – Preço Baixo.png" alt="logo Supermercado"></h1>
+          <nav>
+              <ul>
+                  <li><button class="categoria" data-categoria="">Início</button></li>
+
+                  <li><button class="categoria" data-categoria="Higiene">Higiene</button></li>
+
+                  <li><button class="categoria" data-categoria="Laticínios">Laticínios</button></li>
+
+                  <li><button class="categoria" data-categoria="Papelaria">Papelaria</button></li>
+
+                  <li><button class="categoria" data-categoria="Cereais">Cereais</button></li>
+
+                  <li><button class="categoria" data-categoria="Bebidas">Bebidas</button></li>
+              </ul>
+        </nav>
+         <div class="nav-icon-conteiner">
+
+          <a href="pagina_cliente.html">
+            <img src="img/perfil01.png" alt="Ìcone Perfil">
+          </a>
+          <a href="lista.html" aria-label="Abrir carrinho">
+            <img src="img/5087784.png" alt="Carrinho de compras"/>
+            <span id="contadorCarrinho">0</span>
+          </a>
+
+        </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="pagina-produto">
+      <a class="voltar" href="javascript:history.back()">&larr; Voltar ao catálogo</a>
+
+      <p id="mensagem" role="status" aria-live="polite">Carregando produto...</p>
+
+      <div class="acoes-produto">
+        <button type="button" id="tentarNovamente" hidden>Tentar novamente</button>
+        <button type="button" id="atualizarProduto">Atualizar informações</button>
+      </div>
+
+      <article id="detalhes" class="detalhes-produto" hidden aria-busy="true">
+        <header class="topo-produto">
+          <p id="categoriaProduto" class="categoria-produto"></p>
+          <h2 id="nomeProduto"></h2>
+          <p id="precoProduto" class="preco-produto"></p>
+          <span id="disponibilidade" class="status"></span>
+        </header>
+
+        <section class="bloco-produto">
+          <h3>Descrição</h3>
+          <p id="descricaoProduto"></p>
+        </section>
+
+        <section class="bloco-produto">
+          <h3>Validade</h3>
+          <p id="validadeProduto"></p>
+        </section>
+
+        <section class="bloco-produto">
+          <h3>Especificações</h3>
+          <dl id="especificacoes" class="especificacoes"></dl>
+          <p id="semEspecificacoes" hidden>Nenhuma especificação cadastrada.</p>
+        </section>
+      </article>
+    </main>
+
+    <script src="js/detalhes_produto.js"></script>
+  </body>
+</html>
