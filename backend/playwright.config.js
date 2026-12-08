@@ -2,6 +2,8 @@ const { defineConfig } = require('@playwright/test');
 require('dotenv').config();
 
 module.exports = defineConfig({
+    workers: 1,
+    fullyParallel: false,
     testDir: './tests/e2e',
 
     use: {

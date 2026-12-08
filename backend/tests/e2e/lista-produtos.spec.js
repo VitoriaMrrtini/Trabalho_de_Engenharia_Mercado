@@ -50,6 +50,18 @@ test('CT-E2E-03 - Adicionar produto ao carrinho', async ({ page }) => {
   expect(carrinho[0].nome).toBe(nomeProduto.trim());
 });
 
+test.beforeEach(async ({ request }) => {
+  const login = await request.post('http://localhost:3000/login', {
+    data: { email: 'EMAIL_DO_TESTE', senha: 'SENHA_DO_TESTE' }
+  });
+  const { token } = await login.json();
+
+  // 200 se existia lista, 404 se não existia: os dois servem
+  await request.delete('http://localhost:3000/api/lista-produto', {
+    headers: { Authorization: `Bearer ${token}` }
+  });
+});
+
 test('CT-E2E-04 - Confirmar e persistir lista de compras', async ({ page }) => {
   // 1. Realiza login
   await page.goto('/frontend/login.html');

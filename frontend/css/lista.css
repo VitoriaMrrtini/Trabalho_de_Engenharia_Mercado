@@ -7,7 +7,7 @@
 body {
   font-family: "arial";
 }
-header{
+header {
   background-color: #f07830;
   padding: 1rem;
   position: sticky;
@@ -15,8 +15,7 @@ header{
   box-shadow: 10px 0px 10x #f07830;
   display: flex;
 
-  img{
-    
+  img {
   }
 }
 
@@ -27,20 +26,19 @@ header{
   -webkit-text-stroke-color: #f09939;
   font-family: "Bowlby One SC", sans-serif;
   font-size: 60px;
- 
 }
 .logo img {
-    width: 300px;
-    height: auto;
-    max-width: 100%;
-    display: block;
+  width: 300px;
+  height: auto;
+  max-width: 100%;
+  display: block;
 }
 
 a {
   padding: 12px 24px;
   background-color: #f07830;
-  color: #fff ;
-  text-decoration: none ;
+  color: #fff;
+  text-decoration: none;
   border: none;
   border-radius: 6px;
   font-size: 1rem;
