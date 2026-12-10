@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const criarConsulta = require('../produtos-detalhes');
 const resposta = () => ({ codigo: 200, headers: {}, set(k, v) { this.headers[k] = v; return this; }, status(n) { this.codigo = n; return this; }, json(d) { this.dados = d; return this; } });
-const linha = (extras = {}) => ({ id_produto: 15, nome: 'Arroz', descricao: 'Arroz branco', categoria: 'Cereais', preco: '7.99', estoque: 3, data_validade: '2027-01-31', id_especificacao: null, ...extras });
+const linha = (extras = {}) => ({ id_produto: 15, nome: 'Arroz', descricao: 'Arroz branco', categoria: 'Cereais', preco: '7.99', estoque: 3, data_validade: '2027-01-31', especificacao: null, ...extras });
 
 test('rejeita IDs inválidos antes de consultar o banco', async () => {
   const rota = criarConsulta({ execute: async () => assert.fail('Não deveria consultar') });
@@ -14,20 +14,31 @@ test('produto inexistente retorna 404', async () => {
   const res = resposta(); await criarConsulta({ execute: async () => [[]] })({ params: { id: '15' } }, res);
   assert.equal(res.codigo, 404);
 });
-test('consulta parametrizada reúne as especificações do produto', async () => {
+test('consulta parametrizada monta as especificações a partir do texto da coluna', async () => {
   const res = resposta();
   const rota = criarConsulta({ execute: async (sql, args) => {
-    assert.match(sql, /WHERE p.ID_produto = \?/); assert.deepEqual(args, [15]);
-    return [[linha({ id_especificacao: 1, caracteristica: 'Peso', valor: '1 kg' }), linha({ id_especificacao: 2, caracteristica: 'Tipo', valor: 'Branco' })]];
+    assert.match(sql, /WHERE p.id_produto = \?/i); assert.deepEqual(args, [15]);
+    return [[linha({ especificacao: 'Peso: 1 kg\nTipo: Branco' })]];
   } });
   await rota({ params: { id: '15' } }, res);
   assert.equal(res.codigo, 200); assert.equal(res.dados.nome, 'Arroz');
-  assert.equal(res.dados.data_validade, '2027-01-31'); assert.equal(res.dados.especificacoes.length, 2);
+  assert.equal(res.dados.data_validade, '2027-01-31');
+  assert.deepEqual(res.dados.especificacoes, [
+    { caracteristica: 'Peso', valor: '1 kg' },
+    { caracteristica: 'Tipo', valor: 'Branco' }
+  ]);
   assert.equal(res.headers['Cache-Control'], 'no-store');
+});
+test('especificações em JSON também são aceitas', async () => {
+  const res = resposta();
+  const especificacao = JSON.stringify([{ caracteristica: 'Peso', valor: '1 kg' }]);
+  await criarConsulta({ execute: async () => [[linha({ especificacao })]] })({ params: { id: '15' } }, res);
+  assert.deepEqual(res.dados.especificacoes, [{ caracteristica: 'Peso', valor: '1 kg' }]);
 });
 test('ausência de especificações e campos opcionais não oculta o produto', async () => {
   const res = resposta(); await criarConsulta({ execute: async () => [[linha({ descricao: null, data_validade: null })]] })({ params: { id: '15' } }, res);
   assert.deepEqual(res.dados.especificacoes, []); assert.equal(res.dados.descricao, null);
+  assert.equal(res.dados.data_validade, null);
 });
 test('cada requisição usa estoque e preço atuais', async () => {
   let produto = linha(); const rota = criarConsulta({ execute: async () => [[produto]] });

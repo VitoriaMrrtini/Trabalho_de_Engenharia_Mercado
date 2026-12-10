@@ -7,6 +7,48 @@ const id = new URLSearchParams(window.location.search).get('id');
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 let carregando = false;
 
+function interpretarEspecificacoes(especificacoes) {
+  if (!especificacoes) return [];
+
+  // Se já for um array, utiliza diretamente.
+  if (Array.isArray(especificacoes)) {
+    return especificacoes;
+  }
+
+  // Tenta identificar se o conteúdo é um JSON.
+  if (typeof especificacoes === 'string') {
+    const texto = especificacoes.trim();
+
+    if (!texto) return [];
+
+    try {
+      const dados = JSON.parse(texto);
+
+      if (Array.isArray(dados)) {
+        return dados;
+      }
+    } catch (erro) {
+      // Se não for JSON, interpreta como texto comum.
+    }
+
+    // Separa cada característica em uma linha.
+    return texto.split('\n')
+      .map(linha => {
+        const separador = linha.indexOf(':');
+
+        if (separador === -1) return null;
+
+        return {
+          caracteristica: linha.slice(0, separador).trim(),
+          valor: linha.slice(separador + 1).trim()
+        };
+      })
+      .filter(item => item && item.caracteristica && item.valor);
+  }
+
+  return [];
+}
+
 function apresentarProduto(produto) {
   elemento('nomeProduto').textContent = produto.nome;
   elemento('categoriaProduto').textContent = produto.categoria || 'Sem categoria';
@@ -24,14 +66,20 @@ function apresentarProduto(produto) {
 
   const lista = elemento('especificacoes');
   lista.replaceChildren();
-  for (const especificacao of produto.especificacoes) {
+
+  const especificacoes = interpretarEspecificacoes(produto.especificacoes);
+
+  for (const especificacao of especificacoes) {
     const caracteristica = document.createElement('dt');
     caracteristica.textContent = especificacao.caracteristica;
+
     const valor = document.createElement('dd');
     valor.textContent = especificacao.valor;
+
     lista.append(caracteristica, valor);
   }
-  elemento('semEspecificacoes').hidden = produto.especificacoes.length > 0;
+
+  elemento('semEspecificacoes').hidden = especificacoes.length > 0;
   document.title = `${produto.nome} — Mercado Lobato`;
 }
 
@@ -51,7 +99,7 @@ async function carregarProduto() {
 
   try {
     const resposta = await fetch(
-      `http://localhost:3000/produtos/${encodeURIComponent(id)}`,
+  `http://localhost:3000/produtos/${encodeURIComponent(id)}`,
       {
         cache: 'no-store',
         signal: AbortSignal.timeout(15000)
@@ -65,7 +113,7 @@ async function carregarProduto() {
       throw new Error(`Falha na consulta: ${resposta.status}`);
     }
     const produto = await resposta.json();
-    if (!produto || typeof produto.nome !== 'string' || !Array.isArray(produto.especificacoes)) {
+    if (!produto || typeof produto.nome !== 'string') {
       throw new Error('Resposta inválida do produto.');
     }
     apresentarProduto(produto);

@@ -3,50 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Meu perfil — Mercado Lobato</title>
+    <link rel="stylesheet" href="/frontend/css/pagina_inicial.css" />
     <link rel="stylesheet" href="/frontend/css/pagina_cliente.css" />
   </head>
+
   <body>
     <header>
       <div class="navbar">
         <div class="header-inner-content">
-            <a class="logo" href="./pagina_produto.html">
-              <img
-                src="img/Logo Supermercado Lobato – Preço Baixo.png"
-                alt="logo Supermercado"
-              />
-            </a>
+          <h1 class="logo">
+               <img src="img/Logo Supermercado Lobato – Preço Baixo.png" alt="logo Supermercado"></h1>
           <nav>
-            <ul>
-              <li>Higiene</li>
-              <li>Laticinios</li>
-              <li>Papelaria</li>
-              <li>Cereais</li>
-              <li>Congelados</li>
-              <li>Bebidas</li>
-            </ul>
-          </nav>
-          <div class="nav-icon-conteiner">
-            <a href="lista.html" aria-label="Abrir carrinho">
-              <img
-                src="img/cart-shopping-solid-full.svg"
-                alt="Carrinho de compras"
-              />
-              <span id="contadorCarrinho">0</span>
-            </a>
-          </div>
+              <ul>
+                  <li><button class="categoria" data-categoria="">Início</button></li>
+
+                  <li><button class="categoria" data-categoria="Higiene">Higiene</button></li>
+
+                  <li><button class="categoria" data-categoria="Laticínios">Laticínios</button></li>
+
+                  <li><button class="categoria" data-categoria="Papelaria">Papelaria</button></li>
+
+                  <li><button class="categoria" data-categoria="Cereais">Cereais</button></li>
+
+                  <li><button class="categoria" data-categoria="Bebidas">Bebidas</button></li>
+              </ul>
+        </nav>
+         <div class="nav-icon-conteiner">
+
+          <a href="pagina_cliente.html">
+            <img src="img/perfil01.png" alt="Ìcone Perfil">
+          </a>
+          <a href="lista.html" aria-label="Abrir carrinho">
+            <img src="img/5087784.png" alt="Carrinho de compras"/>
+            <span id="contadorCarrinho">0</span>
+          </a>
+
+        </div>
         </div>
       </div>
     </header>
 
-    <main class = "conteiner-voltar">
+    <div class="conteiner-voltar">
       <div class="area-voltar">
-           <a href="pagina_produto.html" class = "btn-voltar"
->
-              ← Voltar aos produtos
-          </a>
+        <a href="pagina_produto.html" class="btn-voltar">
+          ← Voltar aos produtos
+        </a>
       </div>
-    </main>
+    </div>
 
     <main class="perfil-container">
       <section class="perfil-card">
@@ -106,7 +110,6 @@
       </section>
     </main>
 
-    <script src="js/pagina_cliente.js"></script>
     <script src="js/pagina_cliente.js"></script>
   </body>
 </html>

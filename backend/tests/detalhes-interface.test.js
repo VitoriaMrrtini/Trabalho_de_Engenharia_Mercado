@@ -6,7 +6,7 @@ const path = require('node:path');
 const codigo = fs.readFileSync(path.join(__dirname, '../../frontend/js/detalhes_produto.js'), 'utf8');
 class Elemento {
   constructor() { this.children = []; this.eventos = {}; this.hidden = false; this.textContent = ''; }
-  setAttribute() {}
+  setAttribute() { }
   replaceChildren(...filhos) { this.children = filhos; }
   append(...filhos) { this.children.push(...filhos); }
   addEventListener(nome, fn) { this.eventos[nome] = fn; }
@@ -15,9 +15,11 @@ const produto = () => ({ nome: 'Arroz', preco: '7.99', descricao: 'Descrição d
 async function pagina(busca = '?id=15', obter = () => ({ ok: true, json: async () => produto() })) {
   const elementos = {};
   const doc = { getElementById: id => elementos[id] ||= new Elemento(), createElement: () => new Elemento() };
-  const contexto = vm.createContext({ document: doc, window: { location: { search: busca } }, URLSearchParams, Intl, AbortSignal, console: { error() {} }, fetch: async (url, opcoes) => {
-    assert.equal(url, '/produtos/15'); assert.equal(opcoes.cache, 'no-store'); return obter();
-  } });
+  const contexto = vm.createContext({
+    document: doc, window: { location: { search: busca } }, URLSearchParams, Intl, AbortSignal, console, fetch: async (url, opcoes) => {
+      assert.equal(url, 'http://localhost:3000/produtos/15'); assert.equal(opcoes.cache, 'no-store'); return obter();
+    }
+  });
   vm.runInContext(codigo, contexto); await new Promise(r => setImmediate(r));
   return elementos;
 }

@@ -18,8 +18,13 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI",
-    Roboto, Arial, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
   color: var(--cor-texto);
   line-height: 1.5;
 }
@@ -40,11 +45,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: linear-gradient(
-    135deg,
-    #e8f0fe 0%,
-    #f8f9fa 100%
-  );
+  background: linear-gradient(135deg, #e8f0fe 0%, #f8f9fa 100%);
 }
 
 .cartao {
@@ -132,7 +133,9 @@ a:hover {
   border: 1px solid var(--cor-borda);
   border-radius: 8px;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .campo input::placeholder {
@@ -234,7 +237,9 @@ a:hover {
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
+  transition:
+    background 0.2s,
+    transform 0.1s;
 }
 
 .btn-principal:hover {
