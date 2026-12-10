@@ -61,7 +61,7 @@ Para iniciar o servidor, execute:
 ```bash
 cd backend
 npm install
-node server.js
+node index.js
 ```
 
 Após a inicialização, o servidor estará disponível na porta 3000.
@@ -71,6 +71,20 @@ Após a inicialização, o servidor estará disponível na porta 3000.
 Para acessar o site, abra a pasta `frontend` por meio do Visual Studio Code.
 
 Em seguida, utilize a extensão **Live Server** para abrir o arquivo `login.html`, permitindo acessar e utilizar a aplicação pelo navegador.
+
+# Como realizar os testes:
+```bash
+cd backend
+```
+## Teste unitário
+```bash
+node --test
+```
+
+## Teste de Sistema
+```bash
+npm run test:e2e
+```
 
 ## Aviso!
 
